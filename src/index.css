@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply antialiased text-gray-800;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-8 py-4 bg-primary-red text-white font-bold rounded-full 
+           hover:bg-primary-dark transition-all duration-300 transform hover:scale-105
+           shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-secondary {
+    @apply px-8 py-4 border-2 border-primary-red text-primary-red font-bold rounded-full 
+           hover:bg-primary-red hover:text-white transition-all duration-300;
+  }
+  
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-gray-900 mb-4 text-center;
+  }
+  
+  .section-subtitle {
+    @apply text-lg text-gray-600 text-center mb-12 max-w-2xl mx-auto;
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(229, 57, 53, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(229, 57, 53, 0.6);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
